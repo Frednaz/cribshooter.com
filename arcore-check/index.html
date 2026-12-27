@@ -78,6 +78,7 @@ go.onclick=async()=>{
   go.disabled=true;go.textContent='Checking…';
   try{
     if(isIOS){show('no','No: this is an iPhone or iPad','Safari on iOS does not support WebXR augmented reality, so browser AR games cannot run here. iPhones use Apple\'s ARKit instead.');return}
+    if(!isAndroid){show('no','Not on a phone','This looks like a desktop or laptop. Open <strong>cribshooter.com/arcore-check</strong> in Chrome on your Android phone.');return}
     if(!navigator.xr){
       if(isAndroid&&!isChrome)show('maybe','Maybe: this browser has no WebXR','Your phone may well support ARCore, but this browser cannot run AR. Open this page in <strong>Chrome</strong> and check again.');
       else if(isAndroid)show('no','No WebXR in this browser','Chrome did not expose WebXR. Update Chrome from the Play Store and try again.');
