@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does My Phone Support AR? Free ARCore &amp; Depth Sensor Check (5 seconds)</title>
+<meta name="description" content="Check in five seconds whether your Android phone supports ARCore augmented reality and the Depth API. Runs in your browser, nothing to install. Plus the list of what to look for and how to install Google Play Services for AR.">
+<link rel="canonical" href="https://cribshooter.com/arcore-check/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Does my phone support AR? Free ARCore and depth check">
+<meta property="og:description" content="Open this page on your phone and tap one button. It tells you whether your phone can run ARCore augmented reality and whether it has a depth sensor.">
+<meta property="og:url" content="https://cribshooter.com/arcore-check/">
+<meta property="og:image" content="https://cribshooter.com/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"ARCore and depth sensor checker","url":"https://cribshooter.com/arcore-check/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","browserRequirements":"Chrome on Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Tests whether the phone supports WebXR augmented reality through ARCore and whether the Depth API is available."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I know if my phone supports ARCore?","acceptedAnswer":{"@type":"Answer","text":"Open this page in Chrome on your phone and tap Check my phone. Chrome reports whether augmented reality sessions are supported. You can also search for Google Play Services for AR in the Play Store: if it can be installed, your phone supports ARCore. Google keeps the official list at developers.google.com/ar/devices."}},
+{"@type":"Question","name":"What is the ARCore Depth API?","acceptedAnswer":{"@type":"Answer","text":"The Depth API gives apps a distance for every pixel of the camera image, from a time-of-flight sensor or from motion. Games use it so that virtual objects disappear behind real walls and furniture. Google says that over 85 percent of active ARCore phones support it as of late 2026, but older and cheaper phones do not."}},
+{"@type":"Question","name":"Why does my phone support ARCore but AR still does not work in Chrome?","acceptedAnswer":{"@type":"Answer","text":"Three usual causes: Google Play Services for AR is not installed or is outdated (update it in the Play Store), the camera permission was denied for Chrome (allow it in Android Settings > Apps > Chrome > Permissions), or you are using a browser other than Chrome. Samsung Internet, Firefox and most in-app browsers do not support WebXR AR."}},
+{"@type":"Question","name":"Does iPhone support ARCore?","acceptedAnswer":{"@type":"Answer","text":"No. iPhones use Apple's ARKit instead, and Safari on iPhone does not support WebXR augmented reality, so browser AR games do not run on iPhone."}}
+]}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="30" height="30">Crib Shooter</a>
+<nav class="main"><a href="/#modes" class="hide-m">Game</a><a href="/arcore-check/">Can my phone play?</a><a href="/blog/" class="hide-m">Blog</a><a href="/support/">Support</a></nav>
+</div></header>
+
+<article>
+<span class="kicker">Free tool</span>
+<h1>Does my phone support AR?</h1>
+<p class="lead">One tap tells you whether this phone can run ARCore augmented reality in the browser, and whether it has a depth sensor. Nothing is installed, nothing is sent anywhere.</p>
+
+<div id="res" class="result"><h3>Open this page on your phone</h3><p id="resTxt">Then tap the button. On a desktop computer the answer will be "no", which is normal.</p></div>
+<div class="btns">
+<button class="btn" id="go">Check my phone</button>
+<button class="btn alt" id="depth" hidden>Test the depth sensor</button>
+</div>
+<p class="sub" id="detail"></p>
+
+<div class="cta"><h3>Passed? Then you can play Crib Shooter</h3><p>An AR shooter where burglars, clowns and zombies hide round the corners of your own home. Free in Chrome, or on Google Play.</p><div class="btns" style="margin-bottom:0"><a class="btn" href="https://frednaz.github.io/crib-shooter/">▶ Play free in Chrome</a><a class="btn alt" href="/">About the game</a></div></div>
+
+<h2>What the check does</h2>
+<p>It asks your browser the standard WebXR question: can you start an <code>immersive-ar</code> session? On Android, Chrome answers yes only when the phone is on Google's ARCore list and Google Play Services for AR is installed or installable. The depth test goes one step further: with your permission it opens a one-second AR session that asks for the Depth API and reports whether the phone granted it. No image leaves the phone.</p>
+
+<h2>Three ways to check without this page</h2>
+<ol>
+<li><strong>Play Store:</strong> search for <em>Google Play Services for AR</em>. If the page offers Install or Update, your phone supports ARCore. If it says the app is not compatible with your device, it does not.</li>
+<li><strong>Google's list:</strong> the official <a href="https://developers.google.com/ar/devices" rel="noopener">ARCore supported devices</a> page lists every certified model by brand, with a note where the Depth API is supported.</li>
+<li><strong>Rule of thumb:</strong> nearly every Samsung Galaxy S or Note from the S9 on, every Google Pixel from the Pixel 2 on, most OnePlus, Xiaomi and Oppo flagships, and a good number of mid-range phones from 2020 onwards support ARCore. Depth is standard on flagships from about 2021.</li>
+</ol>
+
+<h2>Supports ARCore, but AR still does not start?</h2>
+<ul>
+<li><strong>Use Chrome.</strong> Samsung Internet, Firefox, Opera and the browsers inside Instagram, Facebook or Discord do not support WebXR AR. Open the link in Chrome.</li>
+<li><strong>Update Google Play Services for AR</strong> in the Play Store. Chrome will often offer the install itself the first time you start an AR page.</li>
+<li><strong>Allow the camera.</strong> Android Settings › Apps › Chrome › Permissions › Camera. If you tapped "Don't allow" once, Chrome remembers it.</li>
+<li><strong>Light.</strong> AR tracking needs to see texture. A dark room or a bare white wall gives it nothing to hold on to.</li>
+</ul>
+
+<h2>Why depth matters for AR games</h2>
+<p>Without depth, the phone knows where the floor is but not how far away the wall is, so a virtual enemy drawn behind a wall still appears in front of it. With the Depth API the game gets a distance for every pixel, and real walls, doors and furniture hide what is behind them. In <a href="/">Crib Shooter</a> that is the difference between a burglar who is visible from across the flat and one who steps out from behind the kitchen wall.</p>
+
+<p class="sub">Related: <a href="/blog/best-ar-shooter-games-android/">the best AR shooter games for Android</a> · <a href="/blog/ar-games-in-browser-no-download/">AR games that run in the browser</a> · <a href="/blog/how-to-scan-your-room-for-ar-games/">how to scan your room for AR games</a></p>
+</article>
+
+<footer><div class="wrap"><p>© 2026 FVK Limited · <a href="/">Crib Shooter</a> · <a href="/support/">Support</a> · <a href="/privacy/">Privacy</a>. Android, Google Play and ARCore are trademarks of Google LLC.</p></div></footer>
+
+<script>
+const res=document.getElementById('res'),txt=document.getElementById('resTxt'),h=res.querySelector('h3'),go=document.getElementById('go'),dep=document.getElementById('depth'),det=document.getElementById('detail');
+const ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isChrome=/Chrome\//.test(ua)&&!/Edg|OPR|SamsungBrowser/.test(ua);
+function show(cls,title,body){res.className='result '+cls;h.textContent=title;txt.innerHTML=body}
+go.onclick=async()=>{
+  go.disabled=true;go.textContent='Checking…';
+  try{
+    if(isIOS){show('no','No: this is an iPhone or iPad','Safari on iOS does not support WebXR augmented reality, so browser AR games cannot run here. iPhones use Apple\'s ARKit instead.');return}
+    if(!navigator.xr){
+      if(isAndroid&&!isChrome)show('maybe','Maybe: this browser has no WebXR','Your phone may well support ARCore, but this browser cannot run AR. Open this page in <strong>Chrome</strong> and check again.');
+      else if(isAndroid)show('no','No WebXR in this browser','Chrome did not expose WebXR. Update Chrome from the Play Store and try again.');
+      else show('no','Not on a phone','This looks like a desktop or laptop. Open <strong>cribshooter.com/arcore-check</strong> in Chrome on your Android phone.');
+      return}
+    const ok=await navigator.xr.isSessionSupported('immersive-ar');
+    if(ok){show('ok','Yes: this phone supports AR','Chrome can start an augmented reality session here, so ARCore is available. Tap <strong>Test the depth sensor</strong> to see whether walls can hide virtual objects (it opens the camera for about a second).');dep.hidden=false}
+    else show('no','No: AR sessions are not supported','Chrome says it cannot start an AR session on this device. Either the phone is not on Google\'s ARCore list, or Google Play Services for AR is missing. Search the Play Store for <em>Google Play Services for AR</em>; if it cannot be installed, this phone cannot run AR games.');
+  }catch(e){show('maybe','Could not tell','The browser returned an error: '+e.message+'. Make sure you are in Chrome on Android and try again.')}
+  finally{go.disabled=false;go.textContent='Check again'}
+};
+dep.onclick=async()=>{
+  dep.disabled=true;dep.textContent='Opening camera…';
+  try{
+    const s=await navigator.xr.requestSession('immersive-ar',{optionalFeatures:['depth-sensing'],depthSensing:{usagePreference:['cpu-optimized','gpu-optimized'],dataFormatPreference:['luminance-alpha','float32']}});
+    const feats=s.enabledFeatures||[];
+    const hasDepth=feats.includes('depth-sensing')||!!s.depthUsage;
+    await new Promise(r=>setTimeout(r,800));
+    await s.end();
+    if(hasDepth)show('ok','Yes, with depth','This phone supports ARCore <strong>and</strong> the Depth API. Virtual objects can hide behind your real walls and furniture. Best case for AR games.');
+    else show('ok','AR yes, depth no','ARCore works, but the Depth API was not granted. AR games will run; virtual objects may show through walls.');
+    det.textContent='Enabled features: '+(feats.length?feats.join(', '):'not reported by this browser');
+  }catch(e){det.textContent='Depth test did not complete: '+e.message+'. If you denied the camera, allow it for Chrome in Android settings and try again.'}
+  finally{dep.disabled=false;dep.textContent='Test the depth sensor again'}
+};
+</script>
+</body>
+</html>

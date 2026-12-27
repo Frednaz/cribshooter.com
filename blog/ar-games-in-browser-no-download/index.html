@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR Games You Can Play in the Browser, No Download (Android, 2026)</title>
+<meta name="description" content="WebXR lets Chrome on Android run full augmented reality games without installing an app. Here is how it works, which phones and browsers support it, and the AR games you can open from a link right now.">
+<link rel="canonical" href="https://cribshooter.com/blog/ar-games-in-browser-no-download/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AR games you can play in the browser, no download">
+<meta property="og:description" content="How WebXR works on Android, what you need, and games that run from a link.">
+<meta property="og:url" content="https://cribshooter.com/blog/ar-games-in-browser-no-download/">
+<meta property="og:image" content="https://cribshooter.com/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"AR games you can play in the browser, no download (Android, 2026)","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"Crib Shooter team, FVK Limited"},"publisher":{"@type":"Organization","name":"Crib Shooter","logo":{"@type":"ImageObject","url":"https://cribshooter.com/img/icon-512.png"}},"image":"https://cribshooter.com/img/og.jpg","mainEntityOfPage":"https://cribshooter.com/blog/ar-games-in-browser-no-download/"}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="30" height="30">Crib Shooter</a>
+<nav class="main"><a href="/#modes" class="hide-m">Game</a><a href="/arcore-check/">Can my phone play?</a><a href="/blog/">Blog</a><a href="/support/" class="hide-m">Support</a></nav>
+</div></header>
+
+<article>
+<span class="kicker">Guide</span>
+<h1>AR games you can play in the browser, with nothing to download</h1>
+<p class="meta">Updated 27 December 2026 · 5 min read</p>
+
+<p>Most people think augmented reality on a phone means installing an app. Since 2020, Chrome on Android has shipped <strong>WebXR</strong>, a web standard that gives a web page the same camera tracking, floor detection and depth data that native ARCore apps get. A game can live at a URL, open in a second, and put enemies on your actual floor. No store, no 200 MB download, no account.</p>
+
+<h2>What you need</h2>
+<ul>
+<li><strong>An Android phone that supports ARCore.</strong> <a href="/arcore-check/">Test yours here</a>; most phones from 2019 on qualify.</li>
+<li><strong>Chrome.</strong> Also Edge and Brave on Android, which are built on Chrome. Samsung Internet, Firefox and the browsers inside Instagram, TikTok or Discord do <em>not</em> run WebXR AR; if a game link opens inside one of those, use the menu to open it in Chrome.</li>
+<li><strong>Google Play Services for AR</strong>, which Chrome offers to install the first time you start an AR page.</li>
+<li><strong>Not an iPhone.</strong> Safari on iOS has no WebXR AR. Apple's Vision Pro has WebXR for VR, but iPhone users are out for now.</li>
+</ul>
+
+<h2>How a browser AR game works</h2>
+<p>When you tap "Enter AR", the page asks Chrome for an <em>immersive-ar session</em>. Chrome shows the camera permission prompt, hands the page a stream of camera poses (where the phone is and where it points, sixty times a second), hit-test results (where a ray from the screen meets your floor or a table) and, on phones with a depth sensor, a depth image. The page draws its 3D world with WebGL on top of the camera feed. Everything runs on the phone; a well-built WebXR game sends nothing to a server unless it is multiplayer.</p>
+<p>What WebXR AR cannot do yet on phones: share a coordinate system between two phones (so multiplayer games have to line the phones up manually), and read the camera image itself without an extra permission.</p>
+
+<h2>Browser AR games worth opening</h2>
+
+<h3>Crib Shooter</h3>
+<p>Our own. A first-person shooter in which you scan your home and burglars, clowns, zombies or garden-gnome leprechauns hide round your real corners. It is the most complete WebXR game we know of on phones: six modes, three guns with animated reloads, a progression system, and a one-on-one versus mode in which two phones in the same house connect directly to each other. <a href="https://frednaz.github.io/crib-shooter/">Open it in Chrome on Android</a>; there is also a <a href="https://play.google.com/store/apps/details?id=io.github.frednaz.cribshooter">Google Play version</a> that is the same game in an app icon.</p>
+
+<h3>The immersive web samples</h3>
+<p>Google and the Immersive Web Working Group keep a set of small WebXR demos: place a sunflower on the floor, measure a table, test depth occlusion. Not games, but the fastest way to see what your phone can do. Search "immersive web samples" in Chrome.</p>
+
+<h3>8th Wall and Zappar experiences</h3>
+<p>Commercial WebAR platforms used by brands for product launches and campaigns. They run in more browsers than WebXR (including iPhone Safari) because they do their own tracking in JavaScript, at the cost of precision and battery. Many are short mini-games tied to a product; they come and go with the campaign.</p>
+
+<h3>Niantic's WebXR demos</h3>
+<p>Niantic and Meta have funded multiplayer mixed-reality demos that run in the browser on both Quest 3 and phones. They show where browser AR is heading: shared rooms across devices.</p>
+
+<h2>Browser versus app: the honest trade-offs</h2>
+<table>
+<tr><th></th><th>Browser (WebXR)</th><th>Installed app</th></tr>
+<tr><td>Start</td><td>Tap a link, 1–3 seconds</td><td>Store, download, install</td></tr>
+<tr><td>Updates</td><td>Always the latest version</td><td>Depends on auto-update</td></tr>
+<tr><td>Performance</td><td>Good; WebGL on a modern phone handles tens of thousands of triangles with ease</td><td>Best, especially for heavy graphics</td></tr>
+<tr><td>Depth occlusion</td><td>Yes, on phones with the Depth API</td><td>Yes</td></tr>
+<tr><td>iPhone</td><td>No</td><td>Yes (ARKit)</td></tr>
+<tr><td>Offline</td><td>Only if the game caches itself</td><td>Yes</td></tr>
+<tr><td>Privacy</td><td>Easy to audit: the page can only do what Chrome lets it</td><td>Depends on the app</td></tr>
+</table>
+
+<h2>Tips for a good session</h2>
+<ol>
+<li>Lock the phone in portrait and turn the brightness up; AR pages look washed out at low brightness.</li>
+<li>Give the game ten seconds of slow scanning before you start. <a href="/blog/how-to-scan-your-room-for-ar-games/">Here is how to scan a room well</a>.</li>
+<li>Add the page to your home screen (Chrome menu › Add to Home screen). It opens full-screen like an app next time.</li>
+<li>Close other camera apps first; only one app can hold the camera.</li>
+</ol>
+
+<div class="cta"><h3>See it in your own hallway</h3><p>Crib Shooter opens from a link in Chrome. Scan, listen, fire.</p><div class="btns" style="margin-bottom:0"><a class="btn" href="https://frednaz.github.io/crib-shooter/">▶ Play free in Chrome</a><a class="btn alt" href="/arcore-check/">Check my phone first</a></div></div>
+</article>
+
+<footer><div class="wrap"><p>© 2026 FVK Limited · <a href="/">Crib Shooter</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+</body>
+</html>

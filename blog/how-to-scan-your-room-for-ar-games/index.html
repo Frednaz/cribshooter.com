@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Scan Your Room for AR Games: 9 Tips for Better Tracking</title>
+<meta name="description" content="AR game tracking drifting, enemies showing through walls, nothing spawning? Nine practical fixes for scanning a room with an Android phone: light, texture, how to walk, depth sensors, two floors, and what to do with a kitchen island.">
+<link rel="canonical" href="https://cribshooter.com/blog/how-to-scan-your-room-for-ar-games/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to scan your room for AR games: 9 tips for better tracking">
+<meta property="og:description" content="Light, texture, how to walk, depth sensors and two-floor houses: what makes room-scale AR work.">
+<meta property="og:url" content="https://cribshooter.com/blog/how-to-scan-your-room-for-ar-games/">
+<meta property="og:image" content="https://cribshooter.com/img/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to scan your room for AR games","description":"Nine steps for a scan that gives room-scale AR games a good map of your home.","image":"https://cribshooter.com/img/08-scan.webp","totalTime":"PT2M","step":[
+{"@type":"HowToStep","name":"Turn the lights on","text":"AR tracking needs visible texture. Switch on the room lights or a lamp; avoid scanning against a window at night."},
+{"@type":"HowToStep","name":"Start on textured floor","text":"Point the camera at a rug, wood grain or tiles rather than a plain carpet, and hold still for a second so the phone finds the floor."},
+{"@type":"HowToStep","name":"Sweep slowly","text":"Move the phone in slow arcs across the floor and the bottom of the walls. Fast moves blur the image and lose tracking."},
+{"@type":"HowToStep","name":"Walk the room","text":"Take a few steps along the floor you want the game to use, including through doorways. Many games only use floor you have actually seen."},
+{"@type":"HowToStep","name":"Look at corners and doors","text":"Hiding-place games pick spots you cannot see from where you stand, so show the camera the corners, the hallway and the far side of the door."},
+{"@type":"HowToStep","name":"Keep the phone at chest height","text":"A consistent height gives the game your eye level and keeps the floor estimate stable."},
+{"@type":"HowToStep","name":"Use one floor at a time","text":"On stairs the game has to decide which floor you are on. Finish the scan on one level before you climb."},
+{"@type":"HowToStep","name":"Check the depth sensor","text":"Phones with the ARCore Depth API hide enemies behind real walls. Test yours at cribshooter.com/arcore-check."},
+{"@type":"HowToStep","name":"Rescan if it drifts","text":"If objects slide or float after a while, exit and scan again. Tracking resets are cheap."}]}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="30" height="30">Crib Shooter</a>
+<nav class="main"><a href="/#modes" class="hide-m">Game</a><a href="/arcore-check/">Can my phone play?</a><a href="/blog/">Blog</a><a href="/support/" class="hide-m">Support</a></nav>
+</div></header>
+
+<article>
+<span class="kicker">How-to</span>
+<h1>How to scan your room for AR games</h1>
+<p class="meta">Updated 27 December 2026 · 6 min read · Written from building a game that lives or dies by the scan.</p>
+
+<img src="/img/08-scan.webp" alt="The Crib Shooter scan screen with red wall points on a living-room floor" width="540" height="1080" style="max-width:300px">
+
+<p>Room-scale AR games have one thing in common: they are only as good as what the phone learned about your room in the first thirty seconds. A bad scan means enemies that float, walk through walls, or appear in plain sight. A good scan takes two minutes and these nine habits.</p>
+
+<h2>1. Turn the lights on</h2>
+<p>ARCore tracks by following visual features from frame to frame. In a dim room the camera sees noise, not features, and the world slides. Switch on the ceiling light or a lamp. Do not scan with a bright window behind the subject at night; the camera exposes for the window and the room goes black.</p>
+
+<h2>2. Start on textured floor</h2>
+<p>Plain beige carpet and glossy white tiles are the two worst surfaces: nothing for the tracker to hold on to. Begin on a rug, wood grain, a patterned tile or a doormat. Hold the phone still for a second so the floor plane is found, then move.</p>
+
+<h2>3. Sweep slowly, in arcs</h2>
+<p>Move the phone in slow arcs, left to right, then tilt down to the floor and up to about waist height on the walls. Fast moves blur the image; the tracker loses its features and has to re-find them, and every re-find is a small jump in the world.</p>
+
+<h2>4. Walk the floor you want to play on</h2>
+<p>Scanning is not only looking: it is also being there. Many games, <a href="/">Crib Shooter</a> included, treat floor you have walked or clearly seen as usable, and everything else as unknown. If you stand in one spot and turn, the game knows one circle of floor. Walk through the doorway into the hall and back, and the hall becomes part of the level, which is where the good hiding places are.</p>
+
+<h2>5. Show the camera the corners and doors</h2>
+<p>Games that hide enemies want places you <em>cannot</em> see from where you stand: round the corner into the kitchen, behind the open bedroom door, at the top of the stairs. The game can only choose a hiding place it has seen at least once. Point the camera into those spots during the scan, then walk back to where you will play.</p>
+
+<h2>6. Keep the phone at chest height</h2>
+<p>The phone's height above the floor is how the game estimates your eye level and how tall to make things. Scanning at knee height and then playing standing up confuses it. Chest height, phone upright, elbows in.</p>
+
+<h2>7. One floor at a time</h2>
+<p>Houses with stairs are hard for AR. From the landing the camera sees the floor below down the stairwell and may map it as a pit. Finish the scan on one level, play there, and if the game supports several floors (Crib Shooter does) let it notice the change in height when you go upstairs rather than scanning both at once.</p>
+
+<h2>8. Know whether you have a depth sensor</h2>
+<p>Without depth, the phone knows where the floor is but not how far away each wall is, so a virtual enemy drawn behind a wall still shows in front of it. With the ARCore Depth API (most flagships from 2021 on, including every recent Galaxy S and Pixel) real walls, doors and the kitchen island hide what is behind them. <a href="/arcore-check/">Test your phone</a>; it takes five seconds.</p>
+<p>Depth also has limits: thin objects (a floor lamp, a chair leg), glass, mirrors and dark matte surfaces often do not register. A pillar that is only partly in the depth map can make an enemy flicker at its edge. That is the sensor, not you.</p>
+
+<h2>9. Rescan when it drifts</h2>
+<p>Tracking accumulates small errors. After a few minutes of walking, objects may sit ten or twenty centimetres off where they were placed. Exit to the scan screen and scan again; it is faster than fighting it. In two-player games, re-sync the phones at the same time.</p>
+
+<h2>Common problems and the usual cause</h2>
+<table>
+<tr><th>Symptom</th><th>Usually</th><th>Fix</th></tr>
+<tr><td>Nothing spawns, or "scan more"</td><td>Too little floor seen</td><td>Walk a few steps, sweep the floor, then try again</td></tr>
+<tr><td>Enemies float above or sink into the floor</td><td>Floor plane found on a table or step</td><td>Rescan starting on the real floor</td></tr>
+<tr><td>Enemies show through walls</td><td>No depth sensor, or wall not in the depth map</td><td>Check depth; light the wall; expect it on older phones</td></tr>
+<tr><td>World slides when you turn</td><td>Low light or plain surfaces</td><td>Lights on, add texture (a rug, a poster)</td></tr>
+<tr><td>Enemy appears right next to you</td><td>The game thinks unseen floor behind you is open</td><td>Scan behind you too; keep your back to a wall you have shown the camera</td></tr>
+<tr><td>Camera image black, game runs</td><td>Another app holds the camera</td><td>Close the camera app, reload</td></tr>
+</table>
+
+<div class="cta"><h3>Put the scan to work</h3><p>Crib Shooter maps your room and hides burglars where you least expect them. Free in Chrome on Android.</p><div class="btns" style="margin-bottom:0"><a class="btn" href="https://frednaz.github.io/crib-shooter/">▶ Play free in Chrome</a><a class="btn alt" href="/support/">Support</a></div></div>
+</article>
+
+<footer><div class="wrap"><p>© 2026 FVK Limited · <a href="/">Crib Shooter</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+</body>
+</html>

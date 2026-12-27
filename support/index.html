@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crib Shooter Support: FAQ, Troubleshooting and Contact</title>
+<meta name="description" content="Help for Crib Shooter, the AR shooter for Android: phone requirements, camera and AR problems, versus mode, refunds, and how to contact us.">
+<link rel="canonical" href="https://cribshooter.com/support/">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="Crib Shooter support">
+<meta property="og:url" content="https://cribshooter.com/support/">
+<meta property="og:image" content="https://cribshooter.com/img/og.jpg">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="30" height="30">Crib Shooter</a>
+<nav class="main"><a href="/#modes" class="hide-m">Game</a><a href="/arcore-check/">Can my phone play?</a><a href="/blog/" class="hide-m">Blog</a><a href="/support/">Support</a></nav>
+</div></header>
+<article>
+<span class="kicker">Support</span>
+<h1>Help with Crib Shooter</h1>
+<p class="lead">Most problems are one of the six below. If yours is not, write to us; a real person answers.</p>
+
+<h2>Contact</h2>
+<p>Email <a href="mailto:fm.smits@gmail.com?subject=Crib%20Shooter">fm.smits@gmail.com</a>. Say which phone you have and, if the game misbehaved, what you saw. A screen recording helps more than anything. Want to hear when the iPhone version lands? Send a one-line email with "iOS" in the subject.</p>
+
+<h2>Troubleshooting</h2>
+<details open><summary>"AR not supported" or the Enter AR button does nothing</summary><p>You need an Android phone with ARCore and you need to be in Chrome (not Samsung Internet, not a browser inside another app). <a href="/arcore-check/">Run the checker</a>. If Chrome offers to install Google Play Services for AR, accept.</p></details>
+<details><summary>The camera stays black</summary><p>Another app holds the camera, or Chrome's camera permission is off. Close camera apps, then Android Settings › Apps › Chrome › Permissions › Camera › Allow. Reload the game.</p></details>
+<details><summary>Enemies show through walls or appear right next to me</summary><p>Walls hide enemies only on phones with a depth sensor (the checker tells you). Without it they can show through. Appearing too close usually means the game saw very little floor: scan more, and walk through the doorways you want them to use. <a href="/blog/how-to-scan-your-room-for-ar-games/">Scanning tips</a>.</p></details>
+<details><summary>Nothing spawns, or it says to scan more</summary><p>The game only places enemies on floor it has seen. Sweep the camera over the floor and the bottom of the walls, take a few steps, and start again.</p></details>
+<details><summary>Versus: we cannot find each other</summary><p>Both phones need internet (Wi-Fi or mobile data) to exchange a connection, then the match runs phone to phone. Check the four-letter code, make sure both tapped Enter AR, and that neither phone is on a VPN or a network that blocks peer-to-peer traffic. Stand together and tap SYNC at the same time; if the outline sits off your friend, tap Re-sync.</p></details>
+<details><summary>The phone gets hot or the battery drains fast</summary><p>Normal for AR: the camera, the sensors and 3D rendering all run at once. Fifteen-minute sessions, brightness a notch down, and a case off helps.</p></details>
+
+<h2>Purchases and refunds</h2>
+<p>The Google Play version is a one-time purchase handled by Google. Refunds within 48 hours go through Google Play's order history; after that, email us with the order number and we will sort it out. The web version is free and the same game.</p>
+
+<h2>Privacy</h2>
+<p>No accounts, no analytics, no ads. The camera image never leaves the phone. Details in the <a href="/privacy/">privacy policy</a>.</p>
+
+<h2>Report a bug or request a feature</h2>
+<p>Email works, and the game's code is public on <a href="https://github.com/Frednaz/crib-shooter" rel="noopener">GitHub</a> if you prefer to open an issue there.</p>
+</article>
+<footer><div class="wrap"><p>© 2026 FVK Limited · <a href="/">Crib Shooter</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+</body>
+</html>
