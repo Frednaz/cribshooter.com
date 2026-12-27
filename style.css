@@ -15,7 +15,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .logo img{width:30px;height:30px;border-radius:7px}
 nav.main a{color:var(--fg);margin-left:18px;font-size:15px;opacity:.85}nav.main a:hover{opacity:1;text-decoration:none;color:var(--yel)}
 .logo{white-space:nowrap}
-@media (max-width:640px){nav.main a.hide-m{display:none}nav.main a{margin-left:12px;font-size:14px}.logo{font-size:17px}}
+[hidden]{display:none!important}
+@media (max-width:640px){nav.main a.hide-m{display:none}nav.main a{margin-left:14px;font-size:14px;white-space:nowrap}.logo{font-size:0}.logo img{width:34px;height:34px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:800;font-size:16px;background:var(--red);color:#fff;border:0;cursor:pointer;transition:transform .12s,background .12s}
 .btn:hover{background:#ff5247;text-decoration:none;transform:translateY(-1px)}
 .btn.alt{background:#20242c;color:var(--fg);border:1px solid var(--line)}.btn.alt:hover{background:#262b35}

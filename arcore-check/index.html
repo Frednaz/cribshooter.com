@@ -72,7 +72,7 @@
 
 <script>
 const res=document.getElementById('res'),txt=document.getElementById('resTxt'),h=res.querySelector('h3'),go=document.getElementById('go'),dep=document.getElementById('depth'),det=document.getElementById('detail');
-const ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isChrome=/Chrome\//.test(ua)&&!/Edg|OPR|SamsungBrowser/.test(ua);
+const ua=navigator.userAgent,isAndroid=/Android/i.test(ua),isIOS=!isAndroid&&(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)),isChrome=/Chrome\//.test(ua)&&!/Edg|OPR|SamsungBrowser/.test(ua);
 function show(cls,title,body){res.className='result '+cls;h.textContent=title;txt.innerHTML=body}
 go.onclick=async()=>{
   go.disabled=true;go.textContent='Checking…';
